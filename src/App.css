@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Print Styles for Color Printing */
+@media print {
+  /* Ensure colors are preserved when printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove background from page wrapper */
+  body {
+    background-color: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Remove padding and background from outer container */
+  .min-h-screen {
+    padding: 0 !important;
+    background-color: white !important;
+  }
+
+  /* Remove shadow from invoice card */
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Ensure proper page breaks */
+  .max-w-4xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Prevent page breaks inside important sections */
+  .bg-blue-600 {
+    page-break-inside: avoid;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* Ensure table borders print correctly */
+  table,
+  th,
+  td {
+    border-color: #000 !important;
+  }
+
+  /* Hide print button */
+  .print\:hidden,
+  .print-button-container {
+    display: none !important;
+  }
+}
